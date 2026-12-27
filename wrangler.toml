@@ -1,19 +1,50 @@
+"$schema" = "./node_modules/wrangler/config-schema.json"
 name = "cf-workers-status-page"
+main = "src/worker/index.js"
+compatibility_date = "2026-12-22"
 workers_dev = true
-account_id = ""
-type = "webpack"
-webpack_config = "node_modules/flareact/webpack"
-compatibility_date = "2021-07-23"
+upload_source_maps = true
+
+# Created on the first deploy. Add `id = "..."` to use a namespace you already have.
+[[kv_namespaces]]
+binding = "KV_STATUS_PAGE"
+
+# config.yaml is read as text, see src/worker/config.js
+[[rules]]
+type = "Text"
+globs = ["**/*.yaml"]
+fallthrough = true
+
+# Builds the page before every deploy, and again when a file changes in "wrangler dev".
+[build]
+command = "yarn build"
+watch_dir = ["src", "public", "index.html", "config.yaml"]
 
 [triggers]
 crons = ["* * * * *"]
 
-[site]
-bucket = "out"
-entry-point = "./"
+# Only the page itself runs the Worker. Scripts, styles and images are served as
+# static files, which are free.
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = ["/"]
 
-# uncomment and adjust following if you are not using GitHub Actions
-#[env.production]
-#kv-namespaces = [{binding="KV_STATUS_PAGE", id="xxxx", preview_id=""}]
-#zone_id="xxx"
-#route="xxx"
+# Stops a run that uses far more CPU time than it should, so that a bug can't
+# run up a bill. Remove this on the Workers Free plan, which doesn't support it.
+[limits]
+cpu_ms = 500
+
+[observability]
+enabled = true
+
+# The Worker logs only status changes and errors, so the volume stays low.
+[observability.logs]
+invocation_logs = false
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.01
+
+[observability.issues]
+enabled = true

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 const moonIcon = (
   <svg
@@ -35,22 +35,27 @@ const sunIcon = (
 )
 
 export default function ThemeSwitcher() {
-  const [darkmode, setDark] = useState(localStorage.getItem('theme') === 'dark')
-
-  useEffect(() => {
-    setTheme(darkmode ? 'dark' : 'light')
-  }, [darkmode])
+  const [darkmode, setDark] = useState(() =>
+    document.documentElement.classList.contains('dark'),
+  )
 
   const changeTheme = () => {
+    const theme = darkmode ? 'light' : 'dark'
+    localStorage.theme = theme
+    // defined in index.html, so that the theme is set before the first paint
+    window.setTheme(theme)
     setDark(!darkmode)
   }
 
-  const buttonColor = darkmode ? 'bg-gray-700 focus:ring-gray-700' : 'bg-gray-200 focus:ring-gray-200'
+  const buttonColor = darkmode
+    ? 'bg-gray-700 focus:ring-gray-700/50'
+    : 'bg-gray-200 focus:ring-gray-200/50'
 
   return (
     <button
-      className={`${buttonColor} rounded-full h-7 w-7 mr-4 focus:outline-none focus:ring-2 focus:ring-opacity-50`}
+      className={`${buttonColor} rounded-full h-7 w-7 mr-4 cursor-pointer focus:outline-hidden focus:ring-2`}
       onClick={changeTheme}
+      aria-label="Switch theme"
     >
       {darkmode ? sunIcon : moonIcon}
     </button>

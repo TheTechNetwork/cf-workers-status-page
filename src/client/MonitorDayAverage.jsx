@@ -1,4 +1,4 @@
-import { locations } from '../functions/locations'
+import { locations } from './locations.js'
 
 export default function MonitorDayAverage({ location, avg }) {
   return (

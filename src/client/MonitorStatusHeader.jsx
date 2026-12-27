@@ -1,5 +1,5 @@
 import config from '../../config.yaml'
-import { locations } from '../functions/locations'
+import { locations } from './locations.js'
 
 const classes = {
   green:
@@ -8,11 +8,11 @@ const classes = {
     'bg-yellow-200 text-yellow-700 dark:bg-yellow-700 dark:text-yellow-200 border-yellow-300 dark:border-yellow-600',
 }
 
-export default function MonitorStatusHeader({ kvMonitorsLastUpdate }) {
+export default function MonitorStatusHeader({ lastUpdate }) {
   let color = 'green'
   let text = config.settings.allmonitorsOperational
 
-  if (!kvMonitorsLastUpdate.allOperational) {
+  if (!lastUpdate.allOperational) {
     color = 'yellow'
     text = config.settings.notAllmonitorsOperational
   }
@@ -21,12 +21,10 @@ export default function MonitorStatusHeader({ kvMonitorsLastUpdate }) {
     <div className={`card mb-4 font-semibold ${classes[color]}`}>
       <div className="flex flex-row justify-between items-center">
         <div>{text}</div>
-        {kvMonitorsLastUpdate.time && typeof window !== 'undefined' && (
+        {lastUpdate.time && (
           <div className="text-xs font-light">
-            checked{' '}
-            {Math.round((Date.now() - kvMonitorsLastUpdate.time) / 1000)} sec
-            ago (from{' '}
-            {locations[kvMonitorsLastUpdate.loc] || kvMonitorsLastUpdate.loc})
+            checked {Math.round((Date.now() - lastUpdate.time) / 1000)} sec ago
+            (from {locations[lastUpdate.loc] || lastUpdate.loc})
           </div>
         )}
       </div>

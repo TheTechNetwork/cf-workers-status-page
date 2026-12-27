@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Status Page</title>
+    <link rel="icon" href="/favicon.ico" />
+    <script>
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)')
+
+      function setTheme(theme) {
+        document.documentElement.classList.remove('dark', 'light')
+        document.documentElement.classList.add(theme)
+      }
+
+      function applyTheme() {
+        const saved = localStorage.theme
+        const system = systemTheme.matches ? 'dark' : 'light'
+        setTheme(['dark', 'light'].includes(saved) ? saved : system)
+      }
+
+      systemTheme.addEventListener('change', applyTheme)
+      applyTheme()
+    </script>
+    <script type="application/json" id="status"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/client/main.jsx"></script>
+  </body>
+</html>
