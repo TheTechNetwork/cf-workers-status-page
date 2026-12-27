@@ -128,9 +128,8 @@ sketch
 
 # End of https://www.toptal.com/developers/gitignore/api/node,react
 
-worker/
+.wrangler/
 .envrc
 .direnv/
 out/
 package-lock.json
-public/style.css

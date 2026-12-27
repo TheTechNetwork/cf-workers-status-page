@@ -1,6 +1,6 @@
 import config from '../../config.yaml'
-import MonitorStatusLabel from './monitorStatusLabel'
-import MonitorHistogram from './monitorHistogram'
+import MonitorStatusLabel from './MonitorStatusLabel.jsx'
+import MonitorHistogram from './MonitorHistogram.jsx'
 
 const infoIcon = (
   <svg
@@ -17,38 +17,33 @@ const infoIcon = (
   </svg>
 )
 
-export default function MonitorCard({ key, monitor, data }) {
+export default function MonitorCard({ monitor, data }) {
   return (
-    <div key={key} className="card">
+    <div className="card">
       <div className="flex flex-row justify-between items-center mb-2">
-        <div className="flex flex-row items-center align-center">
+        <div className="flex flex-row items-center">
           {monitor.description && (
             <div className="tooltip">
               {infoIcon}
-              <div className="content text-center transform -translate-y-1/2 top-1/2 ml-8 w-72 text-sm object-left">
+              <div className="content text-center -translate-y-1/2 top-1/2 ml-8 w-72 text-sm object-left">
                 {monitor.description}
               </div>
             </div>
           )}
-          {(monitor.linkable === true || monitor.linkable === undefined) ?
-            (
-              <a href={monitor.url} target="_blank">
-                <div className="text-xl">{monitor.name}</div>
-              </a>
-            )
-            :
-            (
-              <span>
-                <div className="text-xl">{monitor.name}</div>
-              </span>
-            )
-          }
-
+          {(monitor.linkable ?? true) ? (
+            <a href={monitor.url} target="_blank" rel="noopener">
+              <div className="text-xl">{monitor.name}</div>
+            </a>
+          ) : (
+            <span>
+              <div className="text-xl">{monitor.name}</div>
+            </span>
+          )}
         </div>
         <MonitorStatusLabel kvMonitor={data} />
       </div>
 
-      <MonitorHistogram monitorId={monitor.id} kvMonitor={data} />
+      <MonitorHistogram kvMonitor={data} />
 
       <div className="flex flex-row justify-between items-center text-gray-400 text-sm">
         <div>{config.settings.daysInHistogram} days ago</div>
