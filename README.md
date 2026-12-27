@@ -58,9 +58,15 @@ Monitor your websites, showcase status including daily history, and get a Slack,
    yarn wrangler secret put SECRET_DISCORD_WEBHOOK_URL
    ```
 
+   You can also add them in the dashboard, in the Worker's settings under Variables and Secrets.
+
 5. _\(optional\)_ Add a [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) to the Worker
 
-If you already have a KV namespace with history, add its `id` to `[[kv_namespaces]]` in [wrangler.toml](./wrangler.toml) before you deploy. The data format has not changed.
+## Updating from the Flareact version
+
+- To keep your history, add the `id` of your KV namespace to `[[kv_namespaces]]` in [wrangler.toml](./wrangler.toml) before you deploy. The data format has not changed.
+- The GitHub workflow no longer deploys. Connect the repository in Cloudflare as described above, and add the notification secrets to the Worker. The secrets in GitHub are no longer used.
+- Remove monitors you don't need from [config.yaml](./config.yaml). As long as one fails, such as the test monitor "EBLab Screenconnect DOWN", the page says "Not All Systems Operational".
 
 ### Telegram notifications
 
